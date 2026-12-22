@@ -10,6 +10,7 @@ import { $, api, Digits, drawTrack, el, km1, rupees, say, when } from './ui.js';
 const UPLOAD_EVERY = 8000;
 const LINES_PER_CALL = 500;
 const REPLAY_SPEED = 60;
+const REPLAY_UPLOAD_EVERY = 1000; // a minute of the road goes by in a second
 const CONCESSIONS = { none: 'None', cancer_or_child: 'Cancer patient or child', bpl: 'Below poverty line family' };
 
 const dials = {
@@ -262,7 +263,7 @@ function run() {
   stayAwake();
   if (trip.meta.replay) playOn();
   else drive();
-  timers.push(setInterval(() => trip.save(), 2000), setInterval(sync, UPLOAD_EVERY));
+  timers.push(setInterval(() => trip.save(), 2000), setInterval(sync, trip.meta.replay ? REPLAY_UPLOAD_EVERY : UPLOAD_EVERY));
   sync();
 }
 

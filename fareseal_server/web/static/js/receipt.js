@@ -7,6 +7,7 @@ import { LANGUAGES, speak, t, wanted } from './words.js';
 
 const token = location.pathname.split('/')[2];
 const REFRESH = 8000;
+const REPLAY_REFRESH = 1000; // a replay runs at 60 times the speed
 
 let data = null; // what the server sent
 let text = null; // the receipt on show: the real one, or the reader's change
@@ -254,7 +255,7 @@ async function load() {
     if (e.status === 404) return message('none', 'bad');
     if (!data) message('offline', 'warn');
   }
-  timer = setTimeout(() => (document.hidden ? 0 : load()), REFRESH);
+  timer = setTimeout(() => (document.hidden ? 0 : load()), data?.live?.replay ? REPLAY_REFRESH : REFRESH);
 }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !data?.text) load();
