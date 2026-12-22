@@ -1,0 +1,13 @@
+### A family saying it was asked for more than the sealed fare. No name or phone number is taken.
+class: OverchargeReport
+serverOnly: true
+table: overcharge_report
+fields:
+  tripId: int, relation(parent=trip, onDelete=Cascade)
+  ### Rupees the crew asked for.
+  asked: double
+  createdAt: DateTime, default=now
+indexes:
+  overcharge_report_trip_idx:
+    fields: tripId
+    unique: true

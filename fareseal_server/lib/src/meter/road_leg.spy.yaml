@@ -1,0 +1,14 @@
+### A road distance already looked up, so the same trip never asks the routing service twice.
+class: RoadLeg
+serverOnly: true
+table: road_leg
+fields:
+  ### The points in order, each rounded to about 11 m.
+  points: String
+  km: double
+  minutes: double
+  fetchedAt: DateTime, default=now
+indexes:
+  road_leg_points_idx:
+    fields: points
+    unique: true

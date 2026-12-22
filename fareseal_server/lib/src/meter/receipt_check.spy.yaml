@@ -1,0 +1,17 @@
+### What another app gets when it asks whether a receipt is genuine.
+class: ReceiptCheck
+fields:
+  receiptNo: String
+  vehicle: String
+  fromName: String
+  toName: String
+  total: double
+  sealedAt: DateTime
+  replay: bool
+  signature: bool
+  card: bool
+  cap: bool
+  fare: bool
+  payment: bool
+  log: bool
+  intact: bool

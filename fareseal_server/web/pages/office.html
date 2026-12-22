@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport office · FareSeal</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c4122e">
+<link rel="icon" href="/static/{{v}}/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/{{v}}/css/app.css">
+<script type="module" src="/static/{{v}}/js/office.js"></script>
+</head>
+<body class="office">
+<header class="top"><div class="wide">
+  <a class="mark" href="/">Fare<b>Seal</b></a>
+  <span class="gap"></span>
+  <button type="button" class="link" id="signout">Sign out</button>
+</div></header>
+<main class="wide">
+  <h1>Transport office</h1>
+  <p id="trouble" role="alert" class="note bad" hidden></p>
+  <p id="masked" class="note" hidden>This sign-in is for looking around. Number plates are half hidden and operators are left out.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="row">
+    <div class="tabs" role="group" aria-label="Which trips" id="filters"></div>
+    <span class="gap"></span>
+    <a class="button plain" href="/api/office/trips.csv" download>Download as a spreadsheet</a>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th scope="col">Sealed</th><th scope="col">Vehicle</th><th scope="col">Trip</th>
+      <th scope="col" class="num">Km driven</th><th scope="col" class="num">Km billed</th>
+      <th scope="col" class="num">Fare</th><th scope="col" class="num">Family was asked</th><th scope="col">Flags</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p id="empty" class="soft" hidden>No trips here.</p>
+  <p class="small soft">The office sees fares and flags, not where a patient was driven. The road of a trip opens only with the receipt link the family holds.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    env:
+      # The test database lives and dies with this job.
+      SERVERPOD_PASSWORD_database: throwaway-test-database
+
+    defaults:
+      run:
+        working-directory: fareseal_server
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.14.5'
+
+      # Serverpod starts a small PostgreSQL of its own for the tests. It is
+      # downloaded once and kept between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/serverpod/pg-binaries
+          key: serverpod-pg-${{ runner.os }}-4.2.0
+
+      - run: dart pub get
+
+      - run: dart analyze --fatal-infos
+
+      - run: dart format --output=none --set-exit-if-changed .
+
+      - name: The rules on the phone
+        run: node --test test/js/rules.test.mjs
+
+      - name: The rules and the trips on the server
+        run: dart test

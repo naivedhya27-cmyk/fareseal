@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · FareSeal</title>
+<meta name="theme-color" content="#c4122e">
+<link rel="icon" href="/static/{{v}}/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/{{v}}/css/app.css">
+</head>
+<body>
+<header class="top"><div class="wide"><a class="mark" href="/">Fare<b>Seal</b></a></div></header>
+<main class="prose">
+  <h1>Privacy</h1>
+  <p>This is the notice the Digital Personal Data Protection Act, 2023 asks for. FareSeal is a prototype by Team Scholar Scribe (Dr. Naivedhya Agrawal).</p>
+
+  <h2>What signing in keeps, and why</h2>
+  <ul>
+    <li>The number plate, so that a receipt names the vehicle.</li>
+    <li>The operator's name and UPI ID, so that the family pays the right account.</li>
+    <li>The class of the vehicle, which decides the fare.</li>
+    <li>A 6-digit PIN, kept only as a scrambled value (Argon2id) that cannot be turned back.</li>
+    <li>The public half of a key made on the phone. The private half never leaves the phone.</li>
+  </ul>
+
+  <h2>What a trip keeps</h2>
+  <ul>
+    <li>The phone's position about once a second from start to end, and when it waited or gave oxygen. This is how the km are counted, and how anyone can count them again.</li>
+    <li>The names of the two places, the concession that was picked, and the fare.</li>
+  </ul>
+  <p>No patient's name, phone number or illness is asked for. Please do not type one into a place name.</p>
+
+  <h2>Who can see it</h2>
+  <ul>
+    <li>The crew sees its own trips.</li>
+    <li>The family sees one trip, with the link behind the code. Anyone who has that link can open it, so share it with care.</li>
+    <li>The transport office sees fares, km, flags and place names. It does not see the road that was driven.</li>
+    <li>To ask how long the fastest road is, the start, the long stops and the end of a trip are sent to the public OSRM service, without the vehicle or any name.</li>
+  </ul>
+  <p>Nothing is sold, and there are no advertisements or trackers. One cookie keeps the crew signed in for 30 days. The running trip is also kept in the phone's own storage, so a lost signal does not lose the log.</p>
+
+  <h2>Taking it back</h2>
+  <p>On the meter page, open "This vehicle" and choose "Erase this vehicle". That removes the account, its trips and their receipts from the server at once. A family's report of an overcharge goes with the trip.</p>
+  <p>For a copy, a correction or a complaint, <a href="https://github.com/naivedhya27-cmyk/fareseal/issues">write to the project</a>. If the answer is not good enough, you can go to the Data Protection Board of India.</p>
+</main>
+</body>
+</html>

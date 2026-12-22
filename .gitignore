@@ -1,0 +1,12 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+
+# Pubspec overrides
+pubspec_overrides.yaml
+
+# Editor settings of one computer
+.vscode/
+
+# Serverpod Cloud CLI
+.scloud/

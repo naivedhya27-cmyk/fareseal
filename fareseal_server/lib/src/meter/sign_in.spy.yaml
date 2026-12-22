@@ -1,0 +1,13 @@
+### One signed-in browser. Only a hash of its token is kept.
+class: SignIn
+serverOnly: true
+table: sign_in
+fields:
+  vehicleId: int, relation(parent=vehicle, onDelete=Cascade)
+  tokenHash: String
+  expiresAt: DateTime
+  createdAt: DateTime, default=now
+indexes:
+  sign_in_token_idx:
+    fields: tokenHash
+    unique: true

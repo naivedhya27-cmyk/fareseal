@@ -1,0 +1,22 @@
+### An ambulance that signs in with its number and a PIN, or the transport office.
+class: Vehicle
+serverOnly: true
+table: vehicle
+fields:
+  ### The number plate in capitals without spaces, for example KL01AB1234.
+  regNo: String
+  ### crew or authority.
+  role: String
+  ### The fare card of this vehicle's class. It is fixed at registration, so the crew cannot pick a dearer one per trip.
+  cardId: String
+  operatorName: String
+  upiId: String
+  ### Argon2id, with its own salt.
+  pinHash: String
+  wrongPins: int, default=0
+  lockedUntil: DateTime?
+  createdAt: DateTime, default=now
+indexes:
+  vehicle_reg_no_idx:
+    fields: regNo
+    unique: true

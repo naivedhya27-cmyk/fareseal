@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FareSeal: the sealed fare meter for ambulances</title>
+<meta name="description" content="A phone meter that prices a private ambulance trip on the official fare card and signs the receipt, so nobody can change the amount afterwards.">
+<meta name="theme-color" content="#c4122e">
+<link rel="icon" href="/static/{{v}}/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/static/{{v}}/app.json">
+<link rel="stylesheet" href="/static/{{v}}/css/app.css">
+<script type="module" src="/static/{{v}}/js/home.js"></script>
+</head>
+<body>
+<header class="top"><div class="wide">
+  <a class="mark" href="/">Fare<b>Seal</b></a>
+  <span class="gap"></span>
+  <a class="small" href="#fares">Fare cards</a>
+  <a class="small" href="#enter">Sign in</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wide">
+  <div>
+    <h1>An ambulance fare nobody can change after the ride.</h1>
+    <p>Kerala and Pune have fixed what a private ambulance may charge. FareSeal puts that card inside the driver's phone. The phone counts the kilometres, prices them on the card and signs the receipt.</p>
+    <p class="row"><a class="button go" href="#enter">Sign in or register a vehicle</a></p>
+  </div>
+  <div class="box">
+    <div class="head"><span class="flag hired">Hired</span><span class="class" id="hero-class"></span></div>
+    <div class="dial"><span>Fare, rupees</span><div id="hero-fare"></div></div>
+    <div class="dials">
+      <div class="dial"><span>Km</span><div id="hero-km"></div></div>
+      <div class="dial"><span>Waiting, min</span><div id="hero-wait"></div></div>
+      <div class="dial"><span>Oxygen, min</span><div id="hero-oxygen"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="band" aria-hidden="true"><p>AMBULANCE</p></div>
+
+<section class="enter" id="enter"><div class="wide">
+  <div class="panel stack">
+    <div id="inside" class="stack" hidden>
+      <h2>Signed in</h2>
+      <p><span class="plate" id="inside-plate"></span></p>
+      <p class="row"><a class="button go" id="inside-go" href="/meter">Open the meter</a><button class="link" id="signout" type="button">Sign out</button></p>
+    </div>
+    <div id="outside" class="stack">
+      <div class="tabs" role="tablist" aria-label="Sign in or register">
+        <button type="button" role="tab" id="tab-in" aria-controls="form-in" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-new" aria-controls="form-new" aria-selected="false">Register a vehicle</button>
+      </div>
+      <p id="trouble" role="alert" class="note bad" hidden></p>
+      <form id="form-in" role="tabpanel" aria-labelledby="tab-in">
+        <label>Number plate <input name="reg_no" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="KL 01 AB 1234" required></label>
+        <label>PIN <input name="pin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="current-password" required></label>
+        <button class="go">Sign in</button>
+        <p class="small soft">A transport office signs in here too, with its own ID.</p>
+      </form>
+      <form id="form-new" role="tabpanel" aria-labelledby="tab-new" hidden>
+        <label>Number plate <input name="reg_no" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="KL 01 AB 1234" required></label>
+        <label>Class of the vehicle <select name="card" required></select></label>
+        <label>Operator's name <span class="hint">As the family will see it on the receipt</span><input name="operator" autocomplete="organization" maxlength="60" required></label>
+        <label>UPI ID <span class="hint">Fares are paid straight to this account</span><input name="upi" spellcheck="false" autocapitalize="none" placeholder="name@bank" required></label>
+        <label>Choose a PIN, 6 digits <input name="pin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="new-password" required></label>
+        <label class="tick"><input type="checkbox" name="agree" required><span>I have read the <a href="/privacy" target="_blank">privacy notice</a>, and FareSeal may record this vehicle's trips.</span></label>
+        <button class="go">Register and open the meter</button>
+        <p class="small soft">Only looking? A made-up plate works too. The next page can play a real road with simulated GPS, so no ambulance is needed.</p>
+      </form>
+    </div>
+  </div>
+  <div class="stack">
+    <h2>How a trip runs</h2>
+    <ol class="steps">
+      <li><h3>At the door</h3><p>The crew starts the meter. The family scans a code and has the same meter on their own phone.</p></li>
+      <li><h3>On the road</h3><p>Each GPS fix, each stop and each minute of oxygen goes into a log. Every line is locked to the line before it, so none can be added or taken out later.</p></li>
+      <li><h3>At the hospital</h3><p>The server and the phone work out the fare separately. If they agree, the phone signs it. The family pays that amount by UPI or in cash.</p></li>
+      <li><h3>If more is asked</h3><p>One tap on the receipt tells the transport office how much.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sum"><div class="wide">
+  <h2>What happens if the driver takes the long road</h2>
+  <div class="roads">
+    <figure>
+      <img src="/static/{{v}}/img/two-roads.svg" width="680" height="420" alt="A map of two roads from Family Health Care Centre to the Medical College in Thiruvananthapuram. The direct road is short. The other one swings north through Nedumangad.">
+      <figcaption class="small">Family Health Care Centre to the Medical College, Thiruvananthapuram. White: the fastest road. Red: through Nedumangad. Roads © OpenStreetMap contributors.</figcaption>
+    </figure>
+    <div class="stack" id="two-roads"></div>
+  </div>
+</div></section>
+
+<section class="cards" id="fares"><div class="wide stack">
+  <h2>The fare cards</h2>
+  <p>These are the official rates FareSeal uses. Both orders count the way back as well, so the meter does too.</p>
+  <div id="tables" class="stack"></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wide stack">
+  <p class="small">FareSeal is a prototype by Team Scholar Scribe (Dr. Naivedhya Agrawal). It is not run by any government. Roads and hospitals are from OpenStreetMap, © its contributors; road distances come from OSRM.</p>
+  <p class="row small"><a href="/privacy">Privacy</a><a href="https://github.com/naivedhya27-cmyk/fareseal">Source code</a></p>
+</div></footer>
+</body>
+</html>

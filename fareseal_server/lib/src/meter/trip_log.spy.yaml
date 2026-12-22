@@ -1,0 +1,13 @@
+### A stretch of a trip's events, kept as the exact lines the phone wrote.
+class: TripLog
+serverOnly: true
+table: trip_log
+fields:
+  tripId: int, relation(parent=trip, onDelete=Cascade)
+  firstSeq: int
+  lastSeq: int
+  lines: String
+indexes:
+  trip_log_order_idx:
+    fields: tripId, firstSeq
+    unique: true

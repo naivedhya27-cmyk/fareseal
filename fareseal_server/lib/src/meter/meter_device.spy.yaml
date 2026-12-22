@@ -1,0 +1,15 @@
+### A phone that acts as a meter. Its private key never leaves it, so only the public half is here.
+class: MeterDevice
+serverOnly: true
+table: meter_device
+fields:
+  vehicleId: int, relation(parent=vehicle, onDelete=Cascade)
+  ### FS- and ten characters taken from the public key.
+  code: String
+  ### 32 bytes in base64.
+  publicKey: String
+  createdAt: DateTime, default=now
+indexes:
+  meter_device_code_idx:
+    fields: code
+    unique: true

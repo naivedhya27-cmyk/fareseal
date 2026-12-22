@@ -1,0 +1,47 @@
+### One ambulance trip, from boarding to the sealed receipt.
+class: Trip
+serverOnly: true
+table: trip
+fields:
+  ### Random, and the only way to open the receipt.
+  token: String
+  ### The short number printed on the receipt.
+  receiptNo: String
+  vehicleId: int, relation(parent=vehicle, onDelete=Cascade)
+  deviceId: int, relation(parent=meter_device, onDelete=Cascade)
+  cardId: String
+  ### running, closing or sealed.
+  state: String
+  ### True for a real road played with a simulated GPS signal.
+  replay: bool
+  fromName: String
+  toName: String
+  concession: String
+  ### Road km between the two places when the trip was opened, if they were known.
+  plannedGoKm: double?
+  plannedBackKm: double?
+  ### The SHA-256 chain so far.
+  chainHead: String
+  lastSeq: int
+  ### The phone's clock at the last event, in Unix seconds. It may not run backwards.
+  lastT: int
+  startedAt: DateTime, default=now
+  lastSeenAt: DateTime, default=now
+  sealedAt: DateTime?
+  ### The receipt exactly as the phone signed it.
+  receiptText: String?
+  signature: String?
+  total: double?
+  kmDriven: double?
+  kmBilled: double?
+  ### Rupees the route cap took off this trip.
+  capSaved: double?
+  notes: List<String>
+indexes:
+  trip_token_idx:
+    fields: token
+    unique: true
+  trip_vehicle_idx:
+    fields: vehicleId, startedAt
+  trip_sealed_idx:
+    fields: state, sealedAt
