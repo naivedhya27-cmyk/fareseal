@@ -47,10 +47,13 @@ class ApiRoutes extends Route {
 
   static const _maxBody = 400 * 1024;
 
-  final _signIns = RateLimit(12, const Duration(minutes: 5));
-  final _registrations = RateLimit(6, const Duration(minutes: 30));
-  final _quotes = RateLimit(40, const Duration(minutes: 5));
-  final _reports = RateLimit(10, const Duration(minutes: 30));
+  // On a mobile network many phones share one address, and a sender can make
+  // one up. So these only slow a flood down. What guards a PIN is the lock on
+  // the account.
+  final _signIns = RateLimit(60, const Duration(minutes: 5));
+  final _registrations = RateLimit(60, const Duration(minutes: 30));
+  final _quotes = RateLimit(120, const Duration(minutes: 5));
+  final _reports = RateLimit(60, const Duration(minutes: 30));
 
   @override
   void injectIn(RelicRouter router) {

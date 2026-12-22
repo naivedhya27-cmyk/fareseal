@@ -2,6 +2,8 @@
 
 A sealed fare meter for private ambulances. The crew's phone counts the kilometres, prices them on the official fare card and signs the receipt. If anybody changes the amount after that, the receipt shows it.
 
+It is live at [fareseal.serverpod.space](https://fareseal.serverpod.space). The server sleeps when nobody uses it, so the first page can take a few seconds.
+
 ![The crew's meter on arrival, the same trip on the family's phone, and the sealed receipt](docs/phones.png)
 
 ## Why
@@ -21,7 +23,7 @@ A family in Pune was charged ₹8,000 for 7 km ([Punekar News](https://www.punek
 
 ## Try it
 
-1. Open the app and choose "Register a vehicle". A made-up number plate and UPI ID will do.
+1. Open [the live app](https://fareseal.serverpod.space) and choose "Register a vehicle". A made-up number plate and UPI ID will do.
 2. No ambulance is needed. Under "No ambulance here?" pick "The long road through Nedumangad" and press "Play this trip". About 50 minutes of driving pass in 50 seconds.
 3. Press "Waiting" or "Oxygen on" on the way if you like. On arrival press "End the trip", then "Yes, stop and seal".
 4. The receipt opens by itself. Under "Try to change it" type another amount and see what happens to the seal.
@@ -72,13 +74,15 @@ Copy `config/passwords.example.yaml` to `config/passwords.yaml` and put your own
 dart bin/main.dart --apply-migrations
 ```
 
-Browsers give a page the phone's position only over https or on `localhost`, so for a drive on a real road use the hosted app.
+Browsers give a page the phone's position only over https or on `localhost`, so for a drive on a real road use the live app.
 
 | Setting | Where | What it does |
 | --- | --- | --- |
 | `officePin` | `config/passwords.yaml` | Opens the transport office's list, with the sign-in name RTA |
 | `viewerPin` | `config/passwords.yaml` | Opens the same list with number plates half hidden, with the sign-in name RTADEMO |
 | `OSRM_HOST` | environment variable | A routing server of your own instead of the public one |
+
+The live app runs on [Serverpod Cloud](https://docs.serverpod.dev/cloud) with its PostgreSQL. `fareseal_server/scloud.yaml` names the project. The two PINs are set there with `scloud password set`, and the platform makes the other passwords itself.
 
 ## Tests
 

@@ -414,6 +414,21 @@ void main() {
       },
     );
 
+    test('wrong PINs do not lock the account that many people share', () async {
+      await Accounts.ensureAuthority(
+        session,
+        id: 'RTADEMO',
+        pin: '264807',
+        role: Role.viewer,
+      );
+      Future<Vehicle> look(String pin) =>
+          Accounts.signIn(session, regNo: 'RTADEMO', pin: pin);
+      for (var i = 0; i < 6; i++) {
+        await expectLater(look('111112'), refuses('wrong_pin'));
+      }
+      expect((await look('264807')).role, Role.viewer);
+    });
+
     test('weak PINs, wrong plates and taken plates are refused', () async {
       Future<void> tryOut({
         String plate = 'MH12DE1433',

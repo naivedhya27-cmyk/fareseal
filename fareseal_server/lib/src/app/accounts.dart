@@ -158,6 +158,9 @@ abstract final class Accounts {
       }
       return vehicle;
     }
+    // Many people share the viewer's PIN, and that account can change nothing.
+    // A lock there would only let one of them shut out the others.
+    if (vehicle.role == Role.viewer) throw wrong;
     vehicle.wrongPins++;
     if (vehicle.wrongPins >= maxWrongPins) {
       vehicle
